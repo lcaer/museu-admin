@@ -9,12 +9,18 @@
       "supportsTablet": true,
       "bundleIdentifier": "br.edu.ifsp.museu.admin",
       "infoPlist": {
-        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
       }
     },
     "android": {
       "package": "br.edu.ifsp.museu.admin",
       "usesCleartextTraffic": true
-    }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-status-bar"
+    ]
   }
 }
