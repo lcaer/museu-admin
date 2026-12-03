@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Museu Admin",
+    "slug": "museu-admin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.edu.ifsp.museu.admin",
+      "infoPlist": {
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "br.edu.ifsp.museu.admin",
+      "usesCleartextTraffic": true
+    }
+  }
+}
