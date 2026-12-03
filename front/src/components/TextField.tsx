@@ -25,7 +25,7 @@ interface Props {
   returnKeyType?: TextInputProps['returnKeyType'];
   onSubmitEditing?: () => void;
   onBlur?: () => void;
-  inputRef?: React.Ref<TextInput>;
+  inputRef?: React.Ref<React.ComponentRef<typeof TextInput>>;
 }
 
 export function TextField({

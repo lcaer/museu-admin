@@ -37,7 +37,7 @@ function App() {
       <FeedbackProvider>
         <AuthProvider>
           <NavigationContainer theme={navigationTheme}>
-            <StatusBar style="light" backgroundColor={colors.primary} />
+            <StatusBar style="light" />
             <RootNavigator />
           </NavigationContainer>
         </AuthProvider>

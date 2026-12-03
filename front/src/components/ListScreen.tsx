@@ -96,7 +96,7 @@ export function ListScreen<T>({
               <Text style={styles.inlineError} accessibilityRole="alert">
                 {list.error}
               </Text>
-            ) : null
+            ) : undefined
           }
           refreshControl={
             <RefreshControl

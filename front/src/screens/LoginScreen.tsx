@@ -13,7 +13,7 @@ import { rules } from '../utils/validation';
 export function LoginScreen() {
   const { signIn } = useAuth();
   const feedback = useFeedback();
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

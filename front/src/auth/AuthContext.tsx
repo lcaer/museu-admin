@@ -8,7 +8,6 @@
 } from 'react';
 import { authApi } from '../api/services';
 import { ApiError } from '../api/errors';
-import { setUnauthorizedHandler } from '../api/http';
 import { ADMIN_ROLES } from '../config/env';
 import type { Session } from '../types/api';
 
@@ -59,11 +58,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [clear]);
 
-  // Se uma requisição receber 401 e a renovação falhar, volta para o login.
-  useEffect(() => {
-    setUnauthorizedHandler(clear);
-    return () => setUnauthorizedHandler(null);
-  }, [clear]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     const s = await authApi.login(email.trim(), password);
@@ -109,7 +103,6 @@ import React, {
 } from 'react';
 import { authApi } from '../api/services';
 import { ApiError } from '../api/errors';
-import { setUnauthorizedHandler } from '../api/http';
 import { ADMIN_ROLES } from '../config/env';
 import type { Session } from '../types/api';
 
@@ -174,11 +167,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [clear]);
 
-  // Se uma requisição receber 401 e a renovação falhar, volta para o login.
-  useEffect(() => {
-    setUnauthorizedHandler(clear);
-    return () => setUnauthorizedHandler(null);
-  }, [clear]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     const s = await authApi.login(email.trim(), password);
