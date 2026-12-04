@@ -1,7 +1,6 @@
 /**
- * Tipos que espelham os contratos reais do back-end (nest_museu).
- * Envelope: ApiResponse<T> em commons/response/api.response.ts
- * Paginação: Page<T> em commons/pagination/pagination.sistema.ts
+ * Tipos dos dados trocados com o back-end local (pasta /back).
+ * Todas as respostas vêm no envelope ApiEnvelope<T>; as listas vêm em Page<T>.
  */
 
 export interface ApiLink {
@@ -13,7 +12,7 @@ export interface ApiEnvelope<T> {
   status: number;
   timestamp: string;
   path?: string | null;
-  mensagem?: string;
+  mensagem?: string | unknown;
   erro?: string | null;
   dados?: T | null;
   metodo?: string;
@@ -68,18 +67,15 @@ export interface Permission {
   resource: Resource;
   action: string;
   possession: string;
-  nomeRoles?: string;
-  nomeResources?: string;
 }
 
 export interface User {
   idUsuario: number;
-  // firstName/lastName não têm @Expose na UsuarioResponse; podem não vir.
-  firstName?: string;
-  lastName?: string;
+  firstName: string;
+  lastName: string;
   username: string;
+  email: string;
   active: boolean;
-  imagePath?: string;
   roles: Role[];
 }
 
@@ -94,7 +90,7 @@ export interface Contact {
   createdAt: string;
 }
 
-/* ------------------------- Payloads de criação ------------------------- */
+/* ------------------------- Payloads de criação/edição ------------------------- */
 
 export interface UserCreatePayload {
   firstName: string;
@@ -104,6 +100,19 @@ export interface UserCreatePayload {
   password: string;
   confirmPassword: string;
   roleIds: number[];
+  active: boolean;
+}
+
+/** Na edição a senha é opcional: só vai no corpo quando o usuário digita uma nova. */
+export interface UserUpdatePayload {
+  firstName: string;
+  lastName: string;
+  username: string;
+  email: string;
+  roleIds: number[];
+  active: boolean;
+  password?: string;
+  confirmPassword?: string;
 }
 
 export interface RoleCreatePayload {

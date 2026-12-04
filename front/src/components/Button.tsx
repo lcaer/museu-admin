@@ -2,7 +2,7 @@ import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { MIN_TOUCH, colors, fonts, radius, spacing } from '../theme/theme';
 
-type Variant = 'primary' | 'cta' | 'ghost';
+type Variant = 'primary' | 'cta' | 'ghost' | 'danger';
 
 interface Props {
   title: string;
@@ -18,6 +18,7 @@ const palette: Record<Variant, { bg: string; fg: string; border: string }> = {
   primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary },
   cta: { bg: colors.cta, fg: colors.onCta, border: colors.cta },
   ghost: { bg: 'transparent', fg: colors.primary, border: colors.primary },
+  danger: { bg: 'transparent', fg: colors.error, border: colors.error },
 };
 
 export function Button({

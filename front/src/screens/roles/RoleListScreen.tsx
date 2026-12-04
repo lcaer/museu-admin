@@ -10,7 +10,7 @@ import type { Role } from '../../types/api';
 
 type Props = NativeStackScreenProps<RolesStackParams, 'RoleList'>;
 
-/** RF03 — lista de roles cadastradas. */
+/** Lista de roles. Tocar em uma role abre a edição. */
 export function RoleListScreen({ navigation }: Props) {
   return (
     <ListScreen<Role>
@@ -21,7 +21,11 @@ export function RoleListScreen({ navigation }: Props) {
       addLabel="Nova role"
       onAdd={() => navigation.navigate('RoleForm')}
       renderItem={({ item }) => (
-        <Card accessibilityLabel={`Role ${item.nomeRoles}`}>
+        <Card
+          onPress={() => navigation.navigate('RoleForm', { role: item })}
+          accessibilityLabel={`Role ${item.nomeRoles}`}
+          accessibilityHint="Toque para editar"
+        >
           <Text style={typography.heading}>{item.nomeRoles}</Text>
         </Card>
       )}

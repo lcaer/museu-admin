@@ -10,7 +10,7 @@ import type { Resource } from '../../types/api';
 
 type Props = NativeStackScreenProps<ResourcesStackParams, 'ResourceList'>;
 
-/** RF05 — lista de recursos (funcionalidades controladas pelo sistema). */
+/** Lista de recursos (funcionalidades controladas pelo sistema). Tocar em um recurso abre a edição. */
 export function ResourceListScreen({ navigation }: Props) {
   return (
     <ListScreen<Resource>
@@ -21,7 +21,11 @@ export function ResourceListScreen({ navigation }: Props) {
       addLabel="Novo recurso"
       onAdd={() => navigation.navigate('ResourceForm')}
       renderItem={({ item }) => (
-        <Card accessibilityLabel={`Recurso ${item.nomeResources}`}>
+        <Card
+          onPress={() => navigation.navigate('ResourceForm', { resource: item })}
+          accessibilityLabel={`Recurso ${item.nomeResources}`}
+          accessibilityHint="Toque para editar"
+        >
           <Text style={typography.heading}>{item.nomeResources}</Text>
         </Card>
       )}

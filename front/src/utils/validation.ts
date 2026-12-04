@@ -1,7 +1,6 @@
 /**
- * Validações de formulário que espelham as regras dos DTOs do back-end
- * (TextField / Password / MatchField). O back-end continua sendo a fonte da verdade:
- * isto só evita idas desnecessárias ao servidor.
+ * Validações de formulário. O back local aplica as mesmas regras, então o app
+ * mostra os erros antes de enviar e, se o servidor recusar, mostra a mensagem dele.
  */
 
 export type Validator = (value: string) => string | undefined;
@@ -28,7 +27,6 @@ export const email =
   (v) =>
     EMAIL_RE.test(v.trim()) ? undefined : `${label} inválido.`;
 
-/** Mesma regex do decorator @Password() do back-end. */
 const PASSWORD_RE = /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).*$/;
 
 export const strongPassword =
@@ -65,14 +63,18 @@ export const rules = {
     validate(v, required('Senha'), minLength('Senha', 6), maxLength('Senha', 20)),
   newPassword: (v: string) =>
     validate(v, required('Senha'), minLength('Senha', 6), maxLength('Senha', 20), strongPassword()),
-  // Back-end: TextField min 8, max 100 para nomeRoles e nomeResources.
+  /** Na edição, deixar em branco mantém a senha atual. */
+  optionalNewPassword: (v: string) =>
+    v.length === 0
+      ? undefined
+      : validate(v, minLength('Senha', 6), maxLength('Senha', 20), strongPassword()),
   roleName: (v: string) =>
-    validate(v, required('Nome da role'), minLength('Nome da role', 8), maxLength('Nome da role', 100)),
+    validate(v, required('Nome da role'), minLength('Nome da role', 3), maxLength('Nome da role', 100)),
   resourceName: (v: string) =>
     validate(
       v,
       required('Nome do recurso'),
-      minLength('Nome do recurso', 8),
+      minLength('Nome do recurso', 3),
       maxLength('Nome do recurso', 100),
     ),
 };

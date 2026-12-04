@@ -11,7 +11,7 @@ import { ACTION_LABELS, POSSESSION_LABELS } from '../../utils/format';
 
 type Props = NativeStackScreenProps<PermissionsStackParams, 'PermissionList'>;
 
-/** RF07 — lista de permissões (role × recurso × ação). */
+/** Lista de permissões (role × recurso × ação). Tocar em uma permissão abre a edição. */
 export function PermissionListScreen({ navigation }: Props) {
   return (
     <ListScreen<Permission>
@@ -22,12 +22,16 @@ export function PermissionListScreen({ navigation }: Props) {
       addLabel="Nova permissão"
       onAdd={() => navigation.navigate('PermissionForm')}
       renderItem={({ item }) => {
-        const role = item.role?.nomeRoles ?? item.nomeRoles ?? '—';
-        const resource = item.resource?.nomeResources ?? item.nomeResources ?? '—';
+        const role = item.role.nomeRoles;
+        const resource = item.resource.nomeResources;
         const action = ACTION_LABELS[item.action] ?? item.action;
         const possession = POSSESSION_LABELS[item.possession] ?? item.possession;
         return (
-          <Card accessibilityLabel={`${role} pode ${action} em ${resource}. Posse: ${possession}`}>
+          <Card
+            onPress={() => navigation.navigate('PermissionForm', { permission: item })}
+            accessibilityLabel={`${role} pode ${action} em ${resource}. Posse: ${possession}`}
+            accessibilityHint="Toque para editar"
+          >
             <Text style={typography.heading}>{role}</Text>
             <Text style={typography.body}>{resource}</Text>
             <TagRow>

@@ -63,6 +63,9 @@ async function send<T>(
       credentials: 'include',
       headers: {
         Accept: 'application/json',
+        // Evitam a página de aviso de túneis (localtunnel / ngrok) usados em testes.
+        'bypass-tunnel-reminder': 'true',
+        'ngrok-skip-browser-warning': 'true',
         ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
       },
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
@@ -73,7 +76,7 @@ async function send<T>(
     throw new ApiError(
       aborted
         ? 'O servidor demorou demais para responder.'
-        : 'Sem conexão com o servidor. Verifique sua internet.',
+        : `Sem conexão com o servidor (${API_URL}). Verifique sua internet.`,
       0,
     );
   } finally {

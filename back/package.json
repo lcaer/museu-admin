@@ -1,0 +1,13 @@
+{
+  "name": "museu-back-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Back-end local (sem dependências) do Museu Admin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

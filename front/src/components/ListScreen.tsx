@@ -26,6 +26,8 @@ interface Props<T> {
   onAdd?: () => void;
   addLabel?: string;
   pageSize?: number;
+  /** Mudar este número recarrega a lista (ex.: depois de excluir um item). */
+  reloadKey?: number;
 }
 
 /**
@@ -41,11 +43,13 @@ export function ListScreen<T>({
   onAdd,
   addLabel = 'Adicionar',
   pageSize = 10,
+  reloadKey,
 }: Props<T>) {
   const list = usePaginatedList<T>({
     fetcher,
     pageSize,
     searchable: !!searchPlaceholder,
+    reloadKey,
   });
 
   const firstLoad = list.loading && list.items.length === 0;

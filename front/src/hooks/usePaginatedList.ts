@@ -9,6 +9,8 @@ interface Options<T> {
   pageSize?: number;
   /** Habilita o campo de busca textual (parâmetro `search` da API). */
   searchable?: boolean;
+  /** Mudar este número força um recarregamento (ex.: depois de excluir um item). */
+  reloadKey?: number;
 }
 
 /**
@@ -16,7 +18,12 @@ interface Options<T> {
  * - Recarrega quando a tela volta ao foco (ex.: depois de cadastrar um item).
  * - Descarta respostas atrasadas quando a página ou a busca mudam durante a requisição.
  */
-export function usePaginatedList<T>({ fetcher, pageSize = 10, searchable = false }: Options<T>) {
+export function usePaginatedList<T>({
+  fetcher,
+  pageSize = 10,
+  searchable = false,
+  reloadKey = 0,
+}: Options<T>) {
   const [items, setItems] = useState<T[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -83,6 +90,14 @@ export function usePaginatedList<T>({ fetcher, pageSize = 10, searchable = false
       void loadRef.current(pageRef.current);
     }, []),
   );
+
+  // Recarrega a página atual quando o chamador muda o reloadKey.
+  const lastReloadKey = useRef(reloadKey);
+  useEffect(() => {
+    if (lastReloadKey.current === reloadKey) return;
+    lastReloadKey.current = reloadKey;
+    void loadRef.current(pageRef.current);
+  }, [reloadKey]);
 
   return {
     items,
